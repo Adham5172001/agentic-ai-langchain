@@ -40,7 +40,7 @@ def main():
     print(f"  Final: {state.final_answer[:150]}...")
     print(f"  Steps: {state.iteration}")
     
-    print("\n✓ Demo complete!")
+    print("\nDemo complete!")
 
 
 if __name__ == "__main__":
