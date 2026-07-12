@@ -28,11 +28,17 @@ class SafePythonREPL:
     
     def __init__(self, timeout: int = 30):
         self.timeout = timeout
+        def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+            root = name.split(".", 1)[0]
+            if root not in {"numpy", "pandas"}:
+                raise ImportError(f"Import of '{name}' is not allowed")
+            return __import__(name, globals, locals, fromlist, level)
+
         self.globals = {
             "__builtins__": {
                 k: v for k, v in __builtins__.items()
                 if k not in ["exec", "eval", "compile", "__import__", "open"]
-            } if isinstance(__builtins__, dict) else {},
+            } if isinstance(__builtins__, dict) else {"__import__": safe_import},
             "print": print,
             "range": range,
             "len": len,
@@ -50,6 +56,7 @@ class SafePythonREPL:
             "float": float,
             "bool": bool,
         }
+        self.globals["__builtins__"]["__import__"] = safe_import
         
         # Pre-import safe scientific libraries
         try:
@@ -111,7 +118,6 @@ class CodeAgent:
         
         if "statistics" in task_lower or "analyse" in task_lower or "analysis" in task_lower:
             return """
-import numpy as np
 data = np.random.normal(50, 15, 1000)
 print(f"Sample Statistics (n={len(data)}):")
 print(f"  Mean:     {data.mean():.3f}")

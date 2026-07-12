@@ -1,4 +1,6 @@
-# Agentic AI Workflow with LangChain & LangGraph
+# Agent Workflow Prototype
+
+> **Maturity: offline prototype.** The current code uses rule-based routing, a mock search knowledge base, and a restricted local execution demo. It does not call an LLM, Tavily, LangChain, or LangGraph at runtime, and it should not be treated as an autonomous production agent system.
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://python.org)
 [![LangChain](https://img.shields.io/badge/LangChain-0.2+-green)](https://langchain.com)
